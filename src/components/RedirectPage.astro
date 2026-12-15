@@ -17,7 +17,7 @@ const redirectTo = withBase(to);
     <meta name="robots" content="noindex, follow" />
     <meta http-equiv="refresh" content={`0; url=${redirectTo}`} />
     <link rel="canonical" href={redirectTo} />
-    <script is:inline>{`window.location.replace(${JSON.stringify(redirectTo)});`}</script>
+    <script is:inline set:html={`window.location.replace(${JSON.stringify(redirectTo)});`} />
     <title>{label}</title>
   </head>
   <body>
