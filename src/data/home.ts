@@ -36,11 +36,6 @@ const freePractices: Record<Locale, [MascotKey, string, string][]> = {
 
 export const homeCopy = {
   fr: {
-    meta: {
-      title: "Bloom & Fly · Un moment pour toi, quand tu en as besoin",
-      description:
-        "Respirations guidées, acupression, mantras, mudras, journal, rituels express et parcours : des pratiques courtes pour souffler, te recentrer ou vider ta tête. Sur iPhone et Android.",
-    },
     hero: {
       eyebrow: "L’app de bien-être pour iPhone et Android",
       title: "Un moment pour toi, quand tu en as besoin.",
@@ -147,11 +142,6 @@ export const homeCopy = {
     },
   },
   en: {
-    meta: {
-      title: "Bloom & Fly · A moment for you, whenever you need it",
-      description:
-        "Guided breathing, acupressure, mantras, mudras, journaling, express rituals and programs: short practices to breathe, refocus or clear your mind. On iPhone and Android.",
-    },
     hero: {
       eyebrow: "The wellbeing app for iPhone and Android",
       title: "A moment for you, whenever you need it.",
