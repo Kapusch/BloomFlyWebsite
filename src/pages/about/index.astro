@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { pageMeta } from "../../data/site";
-import { withBase } from "../../utils/paths";
+import { Image } from "astro:assets";
+import AppCta from "../../components/AppCta.astro";
+import photoMission from "../../assets/home/photo-mission.webp";
 
 const locale = "fr";
 const meta = pageMeta[locale].about;
@@ -18,7 +20,7 @@ const meta = pageMeta[locale].about;
         <p>Deux personnalités, deux façons de vivre le quotidien. Et pourtant, un même besoin : trouver des pratiques simples, faciles à intégrer dans son quotidien, pour retrouver plus de sérénité et d'équilibre.</p>
         <p>C’est de cette complémentarité qu’est née Bloom & Fly : une application pensée pour accompagner chacun selon ses besoins, qu’il s’agisse de retrouver du calme, de l’énergie ou davantage d’harmonie intérieure. Un espace apaisant et bienveillant où chacun peut explorer, à son rythme, ce qui lui fait du bien, même en quelques minutes.</p>
       </div>
-      <img class="about-photo" src={withBase("/assets/illustrations/photo-mission.jpg")} alt="" width="1600" height="1200" loading="eager" />
+      <Image class="about-photo" src={photoMission} alt="" width={400} densities={[1, 2]} loading="eager" />
     </div>
   </section>
 
@@ -55,6 +57,8 @@ const meta = pageMeta[locale].about;
       </div>
     </div>
   </section>
+
+  <AppCta locale={locale} title={"Envie d’essayer l’application\u00a0?"} />
 </BaseLayout>
 
 <style>
@@ -75,7 +79,7 @@ const meta = pageMeta[locale].about;
     line-height: 0.96;
   }
 
-  .about-photo {
+  .about-layout :global(.about-photo) {
     justify-self: center;
     width: min(25rem, 78vw);
     aspect-ratio: 4 / 3;

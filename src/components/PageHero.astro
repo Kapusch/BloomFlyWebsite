@@ -1,0 +1,103 @@
+---
+// Opening band of inner pages: dawn sky, title and lead on the left,
+// an optional picture on the right, and the horizon line underneath.
+interface Props {
+  eyebrow?: string;
+  title: string;
+  id?: string;
+}
+
+const { eyebrow, title, id = "page-title" } = Astro.props;
+const hasAside = Astro.slots.has("aside");
+---
+
+<section class:list={["page-hero", { "has-aside": hasAside }]} aria-labelledby={id}>
+  <div class="wrap inner">
+    <div class="copy">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1 id={id}>{title}</h1>
+      <slot />
+    </div>
+    {
+      hasAside && (
+        <div class="aside">
+          <slot name="aside" />
+        </div>
+      )
+    }
+  </div>
+  <svg class="line" viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 C 100 2, 200 12, 300 7 S 500 2, 600 7 S 800 12, 900 7 S 1100 2, 1200 7" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"></path></svg>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 36px 0 56px;
+    background:
+      radial-gradient(60% 80% at 88% 20%, rgba(241, 146, 165, 0.18), transparent 70%),
+      linear-gradient(180deg, var(--sky-top) 0%, var(--cotton) 62%, var(--cotton-2) 100%);
+  }
+
+  @media (min-width: 900px) {
+    .page-hero {
+      padding: 72px 0 88px;
+    }
+  }
+
+  .wrap {
+    width: min(var(--wrap), 100% - 2 * var(--gutter));
+    margin-inline: auto;
+  }
+
+  .inner {
+    display: grid;
+    gap: 28px;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .has-aside .inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 64px;
+    }
+  }
+
+  .copy {
+    max-width: 680px;
+  }
+
+  .copy :global(p:not(.eyebrow)) {
+    max-width: 40rem;
+    margin: 16px 0 0;
+    color: var(--dream-soft);
+    font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+    line-height: 1.65;
+  }
+
+  .copy :global(.button) {
+    margin-top: 24px;
+  }
+
+  .aside {
+    display: grid;
+    place-items: center;
+  }
+
+  .aside :global(img) {
+    width: 100%;
+    max-width: min(440px, 70vw);
+    height: auto;
+  }
+
+  .line {
+    position: absolute;
+    right: 0;
+    bottom: 18px;
+    left: 0;
+    width: min(var(--wrap), 100% - 2 * var(--gutter));
+    height: 14px;
+    margin-inline: auto;
+    color: var(--turq);
+  }
+</style>
