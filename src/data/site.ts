@@ -52,7 +52,14 @@ export const labels = {
   fr: {
     langName: "Français",
     switchLabel: "English",
+    switchLabelLong: "English version",
     switchHref: "/en/",
+    homeLabel: "Bloom & Fly, accueil",
+    mainNav: "Navigation principale",
+    mobileNav: "Menu mobile",
+    languageGroup: "Langue",
+    openMenu: "Ouvrir le menu",
+    closeMenu: "Fermer le menu",
     nav: {
       home: "Accueil",
       discover: "Découvrir",
@@ -61,6 +68,8 @@ export const labels = {
     },
     cta: {
       primary: "Essayer gratuitement",
+      download: "Télécharger",
+      downloadApp: "Télécharger l’app",
       secondary: "Découvrir les pratiques",
       stores: "Télécharger sur les stores",
     },
@@ -71,7 +80,14 @@ export const labels = {
   en: {
     langName: "English",
     switchLabel: "Français",
+    switchLabelLong: "Version française",
     switchHref: "/",
+    homeLabel: "Bloom & Fly, home",
+    mainNav: "Main navigation",
+    mobileNav: "Mobile menu",
+    languageGroup: "Language",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
     nav: {
       home: "Home",
       discover: "Discover",
@@ -80,6 +96,8 @@ export const labels = {
     },
     cta: {
       primary: "Try for free",
+      download: "Download",
+      downloadApp: "Get the app",
       secondary: "Explore practices",
       stores: "Download from the stores",
     },

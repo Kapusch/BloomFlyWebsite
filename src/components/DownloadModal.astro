@@ -1,6 +1,6 @@
 ---
 import StoreBadges from "./StoreBadges.astro";
-import { labels, site, type Locale } from "../data/site";
+import { site, type Locale } from "../data/site";
 import { withBase } from "../utils/paths";
 
 interface Props {
@@ -8,21 +8,20 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const cta = labels[locale].cta;
 const qrSrc = `/assets/qr/download-${locale}.svg`;
 const smartDownloadUrl = site.smartDownload[locale];
 const copy =
   locale === "fr"
     ? {
         titleAction: "Télécharge",
-        titleBrand: "ßloom & Fly",
+        titleBrand: "Bloom & Fly",
         scan: "Scanne le QR code pour ouvrir la page de téléchargement sur ton téléphone.",
         stores: "Ou ouvre directement la boutique de ton choix.",
         close: "Fermer la fenêtre de téléchargement",
       }
     : {
         titleAction: "Download",
-        titleBrand: "ßloom & Fly",
+        titleBrand: "Bloom & Fly",
         scan: "Scan the QR code to open the download page on your phone.",
         stores: "Or open your preferred store directly.",
         close: "Close download window",
@@ -37,8 +36,7 @@ const copy =
       </svg>
     </button>
 
-    <p class="eyebrow">{cta.primary}</p>
-    <h2 id={`download-title-${locale}`}>{copy.titleAction} <span>{copy.titleBrand}</span></h2>
+        <h2 id={`download-title-${locale}`}>{copy.titleAction} <span>{copy.titleBrand}</span></h2>
     <p class="download-copy">{copy.scan}</p>
     <div class="qr-frame" aria-label={copy.scan} role="img">
       <img src={withBase(qrSrc)} alt="" width="240" height="240" loading="lazy" />
@@ -103,52 +101,49 @@ const copy =
 
 <style>
   .download-dialog {
-    width: min(28rem, calc(100vw - 2rem));
+    width: min(26rem, calc(100vw - 2rem));
     padding: 0;
     border: 0;
-    border-radius: 1.4rem;
+    border-radius: var(--radius);
     background: transparent;
-    color: var(--ink);
+    color: var(--dream);
   }
 
   .download-dialog::backdrop {
-    background: rgba(15, 17, 48, 0.52);
-    backdrop-filter: blur(16px);
+    background: rgba(51, 56, 142, 0.45);
+    backdrop-filter: blur(4px);
   }
 
   .download-panel {
     position: relative;
     display: grid;
     justify-items: center;
-    padding: clamp(1.6rem, 5vw, 2.4rem);
-    border: 1px solid rgba(255, 255, 255, 0.72);
-    border-radius: 1.4rem;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(246, 251, 253, 0.94)),
-      radial-gradient(circle at 50% 0%, rgba(95, 196, 213, 0.18), transparent 54%);
-    box-shadow: 0 30px 90px rgba(18, 22, 72, 0.28);
+    padding: 36px 32px 30px;
+    border-radius: var(--radius);
+    background: var(--cotton-2);
+    box-shadow: var(--shadow-strong);
     text-align: center;
   }
 
   .download-close {
     position: absolute;
-    top: 0.85rem;
-    right: 0.85rem;
+    top: 12px;
+    right: 12px;
     display: inline-grid;
     place-items: center;
-    width: 2.4rem;
-    height: 2.4rem;
+    width: 40px;
+    height: 40px;
     padding: 0;
     border: 0;
-    border-radius: 999px;
-    background: rgba(51, 56, 142, 0.08);
+    border-radius: 50%;
+    background: var(--powder);
     color: var(--dream);
     cursor: pointer;
   }
 
   .download-close svg {
-    width: 1.15rem;
-    height: 1.15rem;
+    width: 18px;
+    height: 18px;
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
@@ -156,10 +151,9 @@ const copy =
   }
 
   h2 {
-    max-width: 100%;
-    margin-bottom: 0.75rem;
-    font-size: clamp(2.15rem, 6.8vw, 3.45rem);
-    line-height: 1.02;
+    margin-bottom: 10px;
+    font-size: clamp(1.7rem, 5vw, 2.1rem);
+    line-height: 1.1;
   }
 
   h2 span {
@@ -169,42 +163,40 @@ const copy =
 
   .download-copy {
     max-width: 21rem;
-    margin-bottom: 1rem;
-    font-weight: 800;
+    margin-bottom: 18px;
+    color: var(--dream-soft);
     line-height: 1.45;
   }
 
   .download-copy--small {
-    margin: 1.1rem 0 0.75rem;
-    font-size: 0.98rem;
+    margin: 18px 0 12px;
+    font-size: 0.9375rem;
   }
 
   .qr-frame {
     position: relative;
     display: inline-flex;
-    padding: 0.85rem;
-    border-radius: 1rem;
-    background: white;
-    box-shadow: 0 18px 40px rgba(51, 56, 142, 0.14);
+    padding: 10px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: var(--shadow);
     pointer-events: none;
     user-select: none;
   }
 
   .qr-frame img:first-child {
-    width: min(14rem, 56vw);
+    width: 200px;
     height: auto;
   }
 
   .qr-logo {
     position: absolute;
-    left: 50%;
     top: 50%;
-    width: clamp(2.8rem, 10vw, 3.6rem);
-    height: clamp(2.8rem, 10vw, 3.6rem);
-    object-fit: cover;
-    object-position: center;
+    left: 50%;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
-    box-shadow: 0 6px 18px rgba(32, 36, 87, 0.14);
+    object-fit: cover;
     transform: translate(-50%, -50%);
   }
 </style>
