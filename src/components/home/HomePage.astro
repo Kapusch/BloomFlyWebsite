@@ -121,10 +121,10 @@ const wave =
         <svg viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C 120 6, 240 18, 360 12 S 600 6, 720 12 S 960 18, 1080 12 S 1320 6, 1440 12" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" vector-effect="non-scaling-stroke"></path><path d="M0 14 C 120 8, 240 20, 360 14 S 600 8, 720 14 S 960 20, 1080 14 S 1320 8, 1440 14" fill="none" stroke="#4FBED0" stroke-width="1.5" vector-effect="non-scaling-stroke"></path></svg>
       </div>
       <div class="stage">
-        <Device class="hero-phone" src={heroScreen} alt={c.hero.phoneAlt} width={300} sizes="(min-width: 1100px) 300px, (min-width: 760px) 250px, 170px" eager />
+        <Device class="hero-phone" src={heroScreen} alt={c.hero.phoneAlt} width={340} sizes="(min-width: 900px) and (min-height: 600px) 340px, (min-width: 1100px) 300px, (min-width: 900px) 250px, (min-width: 600px) 210px, 170px" eager />
       </div>
       <div class="reflect" aria-hidden="true">
-        <Device class="hero-phone" src={heroScreen} alt="" width={300} sizes="(min-width: 1100px) 300px, (min-width: 760px) 250px, 170px" />
+        <Device class="hero-phone" src={heroScreen} alt="" width={340} sizes="(min-width: 900px) and (min-height: 600px) 340px, (min-width: 1100px) 300px, (min-width: 900px) 250px, (min-width: 600px) 210px, 170px" />
       </div>
       <div class="ribbon-zone">
         <p class="ribbon-label" id="ribbon-label">
@@ -186,7 +186,7 @@ const wave =
       </div>
       <div class="needs-shot">
         <figure class="needs-card">
-          <Picture src={needsCard} alt={c.needs.cardAlt} widths={[420, 840]} sizes="(min-width: 900px) 420px, 360px" formats={["avif", "webp"]} fallbackFormat="webp" />
+          <Picture src={needsCard} alt={c.needs.cardAlt} widths={[420, 840, needsCard.width]} sizes="(min-width: 900px) 420px, 360px" formats={["avif", "webp"]} fallbackFormat="webp" quality={90} />
         </figure>
       </div>
     </div>
@@ -239,7 +239,7 @@ const wave =
             <li class="win">
               {i === 2 && <Image class="night-bird" src={nightBird} alt="" width={120} densities={[1, 2]} />}
               <div class="pane">
-                <Picture src={dayImages[i]} alt="" widths={[480, 800]} sizes="(min-width: 900px) 380px, 100vw" formats={["avif", "webp"]} fallbackFormat="webp" />
+                <Picture src={dayImages[i]} alt="" widths={[480, 800, 1200]} sizes="(min-width: 900px) 580px, 100vw" formats={["avif", "webp"]} fallbackFormat="webp" quality={85} />
               </div>
               <div class="txt">
                 <p class="when">
