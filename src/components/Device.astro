@@ -6,6 +6,8 @@ import type { ImageMetadata } from "astro";
 // 402 × 874 pt screen, thin black border, rounded screen corners and the Dynamic Island.
 // `cut` draws only the top of the phone, for frames that a card crops at the bottom;
 // `ratio` then crops the screen image from the top to match.
+// `width` is the widest the phone is drawn; the image comes in 1×, 1.5×, 2× and 3× that width,
+// at a high quality, so the app's text stays sharp on high-density screens.
 interface Props {
   src: ImageMetadata;
   alt: string;
@@ -25,10 +27,11 @@ const { src, alt, width, sizes, ratio, cut = false, class: className, eager = fa
     <Picture
       src={src}
       alt={alt}
-      widths={[Math.round(width), Math.round(width * 2)].filter((w) => w <= src.width)}
+      widths={[1, 1.5, 2, 3].map((d) => Math.round(width * d)).filter((w) => w <= src.width)}
       sizes={sizes}
       formats={["avif", "webp"]}
       fallbackFormat="webp"
+      quality={90}
       loading={eager ? "eager" : "lazy"}
       fetchpriority={eager ? "high" : undefined}
     />
