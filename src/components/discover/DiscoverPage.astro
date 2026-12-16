@@ -19,7 +19,7 @@ import mSounds from "../../assets/mascots/sounds.webp";
 import mRituals from "../../assets/mascots/rituals.webp";
 import mJourneys from "../../assets/mascots/journeys.webp";
 import frFavorites from "../../assets/screens/fr-favorites.webp";
-import enProfile from "../../assets/screens/en-profile.webp";
+import enFavorites from "../../assets/screens/en-favorites.webp";
 
 interface Props {
   locale: Locale;
@@ -39,7 +39,7 @@ const mascots: Record<DiscoverMascot, ImageMetadata> = {
   rituals: mRituals,
   journeys: mJourneys,
 };
-const personalScreen = locale === "fr" ? frFavorites : enProfile;
+const personalScreen = locale === "fr" ? frFavorites : enFavorites;
 ---
 
 <BaseLayout locale={locale} title={meta.title} description={meta.description} path={meta.path} alternatePath={meta.alternate}>

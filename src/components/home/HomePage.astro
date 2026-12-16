@@ -17,11 +17,11 @@ import premiumBird from "../../assets/mascots/premium-promo.webp";
 import frHome from "../../assets/screens/fr-home.webp";
 import enHome from "../../assets/screens/en-home.webp";
 import frMomentCard from "../../assets/screens/fr-moment-card.webp";
-import enExploreNeeds from "../../assets/screens/en-explore-needs.webp";
+import enMomentCard from "../../assets/screens/en-moment-card.webp";
 import frCreateBreath from "../../assets/screens/fr-create-breath.webp";
 import frFavorites from "../../assets/screens/fr-favorites.webp";
-import enCreateAffirmation from "../../assets/screens/en-create-affirmation.webp";
-import enProfile from "../../assets/screens/en-profile.webp";
+import enCreateBreath from "../../assets/screens/en-create-breath.webp";
+import enFavorites from "../../assets/screens/en-favorites.webp";
 
 import mBreaths from "../../assets/mascots/breaths.webp";
 import mAcupressures from "../../assets/mascots/acupressures.webp";
@@ -71,9 +71,9 @@ const needs: Record<NeedKey, ImageMetadata> = {
   "letting-go": nLettingGo,
 };
 const heroScreen = fr ? frHome : enHome;
-const needsCard = fr ? frMomentCard : enExploreNeeds;
-const rhythmFront = fr ? frCreateBreath : enCreateAffirmation;
-const rhythmBack = fr ? frFavorites : enProfile;
+const needsCard = fr ? frMomentCard : enMomentCard;
+const rhythmFront = fr ? frCreateBreath : enCreateBreath;
+const rhythmBack = fr ? frFavorites : enFavorites;
 const dayImages = [ritualEnergy, ritualStress, ritualSleep];
 const dayIcons = ["sunrise", "sun", "moon"] as const;
 const accountDeletionHref = withBase(r.accountDeletion);

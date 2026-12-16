@@ -167,7 +167,7 @@ export const homeCopy = {
         ["focus", "Focus better"],
         ["letting-go", "Let go"],
       ] as [NeedKey, string][],
-      cardAlt: "“Explore by need” in the app: stress & anxiety, sleep, focus, calm, energy and emotional balance.",
+      cardAlt: "“Your moment” put together for “Stressed → More at ease” in 5 minutes: Heart coherence breathing (3 min), then the Kalesvara mudra (2 min), with the Calm Waves soundscape.",
     },
     practices: {
       eyebrow: "Explore",
@@ -207,8 +207,8 @@ export const homeCopy = {
         ["flame", "Follow your streak of practice days."],
         ["bell", "Set reminders."],
       ],
-      frontAlt: "“Create an affirmation” screen, with suggestions such as “I am…”, “I allow myself…” and “I choose…”.",
-      backAlt: "Profile screen: the current streak and a calendar of practice days.",
+      frontAlt: "“Create a breath” screen: start from a model (coherence, box, 4-6), then set inhale, hold and exhale.",
+      backAlt: "“My space”: favorites sorted by type of practice.",
     },
     pricing: {
       title: "Free or Premium",

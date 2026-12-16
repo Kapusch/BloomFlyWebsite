@@ -203,7 +203,7 @@ export const discoverCopy = {
       eyebrow: "Personalization",
       title: "An app that adapts to you",
       text: "Bloom & Fly adapts to you, to your mood and the time you have. You can create your own breathing or mantra practices, add favorites to find them easily, and receive gentle reminders to help you keep your momentum. You can also revisit your practice history and track your activity over time.",
-      screenAlt: "Profile screen: current streak, best streak, number of practices, time practiced and a calendar of practice days.",
+      screenAlt: "“My space”: favorites sorted by type of practice.",
     },
     preview: {
       eyebrow: "Preview",
