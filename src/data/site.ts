@@ -104,7 +104,7 @@ export const pageMeta = {
     home: {
       title: "Bloom & Fly · Un moment pour toi, quand tu en as besoin",
       description:
-        "Respirations guidées, acupression, mantras, mudras, journal, rituels express et parcours : des pratiques courtes pour souffler, te recentrer ou vider ta tête. Sur iPhone et Android.",
+        "Respirations guidées, acupression, mantras, mudras, journal, rituels express et parcours : des pratiques courtes pour souffler, te recentrer ou vider ta tête. Sur iPhone et Android.",
       path: routes.fr.home,
       alternate: routes.en.home,
     },

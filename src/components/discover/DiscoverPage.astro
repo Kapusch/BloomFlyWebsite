@@ -115,7 +115,7 @@ const personalScreen = locale === "fr" ? frFavorites : enFavorites;
         <h2 id="preview-title">{c.preview.title}</h2>
         <p class="lede">{c.preview.lede}</p>
       </div>
-      <ScreenshotStrip locale={locale} screens={c.preview.screens} />
+      <ScreenshotStrip locale={locale} screens={c.preview.screens} label={c.preview.title} />
     </div>
   </section>
 

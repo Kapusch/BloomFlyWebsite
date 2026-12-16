@@ -16,10 +16,11 @@ import enJournal from "../assets/screens/en-journal.webp";
 
 interface Props {
   locale: Locale;
+  label: string;
   screens: [DiscoverScreen, string, string][];
 }
 
-const { locale, screens } = Astro.props;
+const { locale, screens, label } = Astro.props;
 const images: Record<Locale, Record<DiscoverScreen, ImageMetadata>> = {
   fr: { breath: frBreath, mudra: frMudra, mantra: frMantra, journal: frJournal },
   en: { breath: enBreath, mudra: enMudra, mantra: enMantra, journal: enJournal },
@@ -32,7 +33,7 @@ const tints: Record<DiscoverScreen, [string, string]> = {
 };
 ---
 
-<ul class="peek">
+<ul class="peek" tabindex="0" aria-label={label}>
   {
     screens.map(([key, label, alt]) => (
       <li style={`--c1:${tints[key][0]};--c2:${tints[key][1]}`}>

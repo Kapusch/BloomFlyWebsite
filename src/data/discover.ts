@@ -77,7 +77,7 @@ export const discoverCopy = {
         item(
           "journal",
           "Journal",
-          "Le journal t’invite à poser quelques lignes : ton intention du jour, tes gratitudes, tes victoires, ou simplement ce qui t’occupe l’esprit, pour vider ta tête. Tu retrouves ensuite tes écrits quand tu le souhaites.",
+          "Le journal t’invite à poser quelques lignes : ton intention du jour, tes gratitudes, tes victoires, ou simplement ce qui t’occupe l’esprit, pour vider ta tête. Tu retrouves ensuite tes écrits quand tu le souhaites.",
         ),
         item(
           "chakras",
@@ -94,7 +94,7 @@ export const discoverCopy = {
     guided: {
       eyebrow: "Séances guidées",
       title: "Rituels express et parcours",
-      lede: "Des séances qui enchaînent plusieurs pratiques : quelques minutes pour faire une pause, ou sept jours pour avancer sur un besoin précis.",
+      lede: "Des séances qui enchaînent plusieurs pratiques : quelques minutes pour faire une pause, ou sept jours pour avancer sur un besoin précis.",
       premium: "Premium",
       items: [
         item(
@@ -105,7 +105,7 @@ export const discoverCopy = {
         item(
           "journeys",
           "Parcours",
-          "Pour aller plus loin : 7 jours d’accompagnement sur un besoin précis, avec une courte pratique guidée chaque jour. Les parcours sont inclus dans Premium.",
+          "Pour aller plus loin : 7 jours d’accompagnement sur un besoin précis, avec une courte pratique guidée chaque jour. Les parcours sont inclus dans Premium.",
           true,
         ),
       ],
@@ -114,17 +114,17 @@ export const discoverCopy = {
       eyebrow: "Personnalisation",
       title: "Une application qui s’adapte à toi",
       text: "Bloom & Fly s’adapte à toi, à ton humeur et à ton temps disponible. Tu peux créer tes propres pratiques de respiration ou de mantra, ajouter tes favoris pour les retrouver facilement, et recevoir des rappels bienveillants pour garder ton élan. Tu peux aussi retrouver ton historique de pratiques et suivre ton activité au fil du temps.",
-      screenAlt: "« Mon espace » : les favoris rangés par type de pratique.",
+      screenAlt: "« Mon espace » : les favoris rangés par type de pratique.",
     },
     preview: {
       eyebrow: "Aperçu",
       title: "Les pratiques dans l’application",
       lede: "Explore les pratiques qui te font du bien, à ton rythme.",
       screens: [
-        ["breath", "Respiration guidée", "Fiche de la respiration « Cohérence cardiaque » : durée de 5 minutes, ambiance sonore et bouton Commencer."],
-        ["mudra", "Mudras", "Fiche du « Kalesvara mudra » : illustration des mains, durée de 2 minutes et bouton Commencer."],
-        ["mantra", "Mantras", "Mantra « Je m’encourage avec bienveillance », de la série « Gagner en confiance »."],
-        ["journal", "Journal", "Page Journal : « Écris pour toi », puis les pages Mon intention du jour et Mes gratitudes du jour."],
+        ["breath", "Respiration guidée", "Fiche de la respiration « Cohérence cardiaque » : durée de 5 minutes, ambiance sonore et bouton Commencer."],
+        ["mudra", "Mudras", "Fiche du « Kalesvara mudra » : illustration des mains, durée de 2 minutes et bouton Commencer."],
+        ["mantra", "Mantras", "Mantra « Je m’encourage avec bienveillance », de la série « Gagner en confiance »."],
+        ["journal", "Journal", "Page Journal : « Écris pour toi », puis les pages Mon intention du jour et Mes gratitudes du jour."],
       ] as [DiscoverScreen, string, string][],
     },
     cta: { title: "Prêt·e à retrouver calme et joie au quotidien ?" },
