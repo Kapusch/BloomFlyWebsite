@@ -15,7 +15,7 @@ import photoMission from "../../assets/home/photo-mission.webp";
 import nightBird from "../../assets/mascots/celebration-night.webp";
 import premiumBird from "../../assets/mascots/premium-promo.webp";
 import frHome from "../../assets/screens/fr-home.webp";
-import enBreathing from "../../assets/screens/en-breathing.webp";
+import enHome from "../../assets/screens/en-home.webp";
 import frMomentCard from "../../assets/screens/fr-moment-card.webp";
 import enExploreNeeds from "../../assets/screens/en-explore-needs.webp";
 import frCreateBreath from "../../assets/screens/fr-create-breath.webp";
@@ -70,7 +70,7 @@ const needs: Record<NeedKey, ImageMetadata> = {
   focus: nFocus,
   "letting-go": nLettingGo,
 };
-const heroScreen = fr ? frHome : enBreathing;
+const heroScreen = fr ? frHome : enHome;
 const needsCard = fr ? frMomentCard : enExploreNeeds;
 const rhythmFront = fr ? frCreateBreath : enCreateAffirmation;
 const rhythmBack = fr ? frFavorites : enProfile;
@@ -121,10 +121,10 @@ const wave =
         <svg viewBox="0 0 1440 24" preserveAspectRatio="none"><path d="M0 12 C 120 6, 240 18, 360 12 S 600 6, 720 12 S 960 18, 1080 12 S 1320 6, 1440 12" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" vector-effect="non-scaling-stroke"></path><path d="M0 14 C 120 8, 240 20, 360 14 S 600 8, 720 14 S 960 20, 1080 14 S 1320 8, 1440 14" fill="none" stroke="#4FBED0" stroke-width="1.5" vector-effect="non-scaling-stroke"></path></svg>
       </div>
       <div class="stage">
-        <Device class="hero-phone" src={heroScreen} alt={c.hero.phoneAlt} width={300} ratio="660/1250" sizes="(min-width: 1100px) 300px, (min-width: 760px) 250px, 170px" eager />
+        <Device class="hero-phone" src={heroScreen} alt={c.hero.phoneAlt} width={300} sizes="(min-width: 1100px) 300px, (min-width: 760px) 250px, 170px" eager />
       </div>
       <div class="reflect" aria-hidden="true">
-        <Device class="hero-phone" src={heroScreen} alt="" width={300} ratio="660/1250" sizes="(min-width: 1100px) 300px, (min-width: 760px) 250px, 170px" />
+        <Device class="hero-phone" src={heroScreen} alt="" width={300} sizes="(min-width: 1100px) 300px, (min-width: 760px) 250px, 170px" />
       </div>
       <div class="ribbon-zone">
         <p class="ribbon-label" id="ribbon-label">
@@ -291,8 +291,8 @@ const wave =
         </ul>
       </div>
       <div class="duo">
-        <Device class="d1" src={rhythmFront} alt={c.rhythm.frontAlt} width={300} ratio="560/980" sizes="(min-width: 900px) 300px, 220px" />
-        <Device class="d2" src={rhythmBack} alt={c.rhythm.backAlt} width={280} ratio="560/980" sizes="(min-width: 900px) 280px, 200px" />
+        <Device class="d1" src={rhythmFront} alt={c.rhythm.frontAlt} width={300} sizes="(min-width: 900px) 300px, 220px" />
+        <Device class="d2" src={rhythmBack} alt={c.rhythm.backAlt} width={280} sizes="(min-width: 900px) 280px, 200px" />
       </div>
     </div>
   </section>
@@ -495,10 +495,10 @@ const wave =
     position: relative;
     z-index: 1;
     height: 400px;
-    margin-top: 120px;
+    margin-top: 176px;
   }
 
-  @media (min-width: 760px) {
+  @media (min-width: 900px) {
     .scene {
       --hz: 45.7%;
       height: clamp(460px, 42vw, 640px);
@@ -517,7 +517,7 @@ const wave =
     mask-image: linear-gradient(180deg, transparent 0, #000 26%);
   }
 
-  @media (min-width: 760px) {
+  @media (min-width: 900px) {
     .scene :global(.lake) {
       -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 40%);
       mask-image: linear-gradient(180deg, transparent 0, #000 40%);
@@ -584,7 +584,7 @@ const wave =
     --w: 170px;
   }
 
-  @media (min-width: 760px) {
+  @media (min-width: 900px) {
     .stage,
     .reflect {
       left: 66%;
@@ -603,6 +603,74 @@ const wave =
 
     .hero :global(.hero-phone) {
       --w: 300px;
+    }
+  }
+
+  /* Desktop: the dawn fills the first screen. The lake's horizon sits at a fixed share of the
+     screen height, the phone stands on it and the ribbon closes the screen at the bottom.
+     The lake picture is 1536 × 1024 with its horizon at 45.7 % of its height (30.47 % of its width). */
+  @media (min-width: 600px) and (max-width: 899px) {
+    .scene {
+      height: 460px;
+      margin-top: 232px;
+    }
+
+    .hero :global(.hero-phone) {
+      --w: 210px;
+    }
+  }
+
+  @media (min-width: 900px) and (min-height: 600px) {
+    .hero {
+      --hzy: 76cqh;
+      height: clamp(540px, calc(100svh - var(--header-h)), 1120px);
+      container-type: size;
+    }
+
+    .hero-text {
+      padding-top: clamp(36px, 7cqh, 96px);
+    }
+
+    .hero h1 {
+      font-size: min(clamp(2.3rem, 5vw, 4.1rem), 8cqh);
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      height: auto;
+      margin: 0;
+    }
+
+    .scene :global(.lake) {
+      inset: auto 0 auto 0;
+      top: calc(var(--hzy) - 30.47cqw);
+      height: auto;
+      object-fit: fill;
+      /* Sky stays clear behind the text; the scene comes in towards the horizon. */
+      -webkit-mask-image: linear-gradient(180deg, transparent calc(30.47cqw - 44cqh), #000 calc(30.47cqw - 10cqh));
+      mask-image: linear-gradient(180deg, transparent calc(30.47cqw - 44cqh), #000 calc(30.47cqw - 10cqh));
+    }
+
+    .hero-text .in {
+      max-width: min(42rem, 52%);
+    }
+
+    .breath,
+    .reflect {
+      top: var(--hzy);
+    }
+
+    .stage {
+      bottom: calc(100cqh - var(--hzy));
+    }
+
+    .hero :global(.hero-phone) {
+      --w: clamp(170px, calc((var(--hzy) - 40px) / 2.24), 340px);
+    }
+
+    .ribbon-zone {
+      bottom: clamp(16px, 3cqh, 36px);
     }
   }
 
@@ -1267,7 +1335,7 @@ const wave =
     position: relative;
     display: flex;
     justify-content: center;
-    height: 430px;
+    height: 500px;
   }
 
   .duo::before {
@@ -1299,7 +1367,7 @@ const wave =
 
   @media (min-width: 900px) {
     .duo {
-      height: 660px;
+      height: 700px;
     }
 
     .duo :global(.d1) {
@@ -1316,7 +1384,7 @@ const wave =
 
   @media (max-width: 374px) {
     .duo {
-      height: 400px;
+      height: 460px;
     }
 
     .duo :global(.d1) {

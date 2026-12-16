@@ -148,7 +148,7 @@ export const homeCopy = {
       lede: "Guided breathing, acupressure, mantras, mudras, journaling, express rituals and programs: short practices to breathe, refocus or clear your mind, at your own pace.",
       ledeShort: "Breathing, acupressure, mantras, journaling… short practices to breathe or clear your mind, at your own pace.",
       free: "Free to download, with a selection of practices included.",
-      phoneAlt: "The Breathing page of the app: create your own breathing exercise, then guided breathing such as 4-6 breathing and heart coherence.",
+      phoneAlt: "The app’s home screen: the daily mantra, a button to set your intention for today, then “Your moment”, where you say how you feel, and suggestions for you.",
       ribbonLabel: "Free in the app",
       ribbon: freePractices.en,
     },

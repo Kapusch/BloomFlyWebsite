@@ -2,22 +2,25 @@
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
-// A light phone frame around a real app screen. The screen fills the frame from the top;
-// the island sits over it, as on a phone. `ratio` crops the screen from the top.
+// An iPhone 16 Pro around a real app screen (the captures come from that phone):
+// 402 × 874 pt screen, thin black border, rounded screen corners and the Dynamic Island.
+// `cut` draws only the top of the phone, for frames that a card crops at the bottom;
+// `ratio` then crops the screen image from the top to match.
 interface Props {
   src: ImageMetadata;
   alt: string;
   width: number;
-  ratio?: string;
   sizes: string;
+  ratio?: string;
+  cut?: boolean;
   class?: string;
   eager?: boolean;
 }
 
-const { src, alt, width, ratio, sizes, class: className, eager = false } = Astro.props;
+const { src, alt, width, sizes, ratio, cut = false, class: className, eager = false } = Astro.props;
 ---
 
-<figure class:list={["device", className]} style={`--w-default:${width}px${ratio ? `;--ar:${ratio}` : ""}`}>
+<figure class:list={["device", { cut }, className]} style={`--w-default:${width}px${ratio ? `;--ar:${ratio}` : ""}`}>
   <div class="screen">
     <Picture
       src={src}
@@ -35,42 +38,59 @@ const { src, alt, width, ratio, sizes, class: className, eager = false } = Astro
 <style>
   .device {
     --size: var(--w, var(--w-default));
+    /* Black border around the screen, then the screen's own corner radius (55 pt of 402). */
+    --bezel: calc(var(--size) * 0.026);
+    --screen-r: calc((var(--size) - 2 * var(--bezel)) * 0.137);
     position: relative;
     width: var(--size);
     margin: 0;
-    padding: calc(var(--size) * 0.035);
-    border-radius: calc(var(--size) * 0.17);
-    background: linear-gradient(155deg, #fff 0%, #eef4fb 55%, #fff 100%);
+    padding: var(--bezel);
+    border-radius: calc(var(--screen-r) + var(--bezel));
+    background: #0b0c12;
     box-shadow:
-      0 0 0 1px rgba(51, 56, 142, 0.1),
-      inset 0 0 0 1.5px rgba(255, 255, 255, 0.95),
+      0 0 0 calc(var(--size) * 0.007) #d9dde5,
+      0 0 0 calc(var(--size) * 0.011) #aeb4c0,
       var(--shadow-strong);
   }
 
   .screen {
     position: relative;
     overflow: hidden;
-    border-radius: calc(var(--size) * 0.135);
+    border-radius: var(--screen-r);
+    background: #fff;
   }
 
+  /* Dynamic Island: 125 × 37 pt, 11 pt from the top of a 402 pt wide screen. */
   .screen::before {
     content: "";
     position: absolute;
-    top: calc(var(--size) * 0.03);
+    top: calc((var(--size) - 2 * var(--bezel)) * 0.027);
     left: 50%;
     z-index: 2;
-    width: 30%;
-    height: calc(var(--size) * 0.075);
+    width: 31%;
+    aspect-ratio: 125 / 37;
     border-radius: 999px;
-    background: #14173a;
+    background: #050507;
     transform: translateX(-50%);
   }
 
   .screen :global(img) {
+    display: block;
     width: 100%;
     height: auto;
     aspect-ratio: var(--ar, auto);
     object-fit: cover;
     object-position: top;
+  }
+
+  .cut {
+    padding-bottom: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  .cut .screen {
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
   }
 </style>

@@ -37,7 +37,7 @@ const tints: Record<DiscoverScreen, [string, string]> = {
     screens.map(([key, label, alt]) => (
       <li style={`--c1:${tints[key][0]};--c2:${tints[key][1]}`}>
         <p>{label}</p>
-        <Device class="peek-phone" src={images[locale][key]} alt={alt} width={240} ratio="720/907" sizes="240px" />
+        <Device class="peek-phone" src={images[locale][key]} alt={alt} width={240} ratio="720/907" sizes="240px" cut />
       </li>
     ))
   }
