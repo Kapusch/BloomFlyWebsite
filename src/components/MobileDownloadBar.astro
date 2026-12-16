@@ -1,0 +1,102 @@
+---
+import { labels, site, type Locale } from "../data/site";
+import { withBase } from "../utils/paths";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<!-- Phones only: a download shortcut that appears once the first screen is scrolled past,
+     and steps aside whenever a section marked data-hide-dlbar (final call, footer) is visible. -->
+<div class="dlbar" data-dlbar>
+  <a href={site.smartDownload[locale]}>
+    <img src={withBase("/assets/brand/wordmark-white.svg")} alt="" width="104" height="16" />
+    <span>{labels[locale].cta.downloadApp}</span>
+  </a>
+</div>
+
+<script is:inline>
+  (() => {
+    const bar = document.querySelector("[data-dlbar]");
+    if (!bar || !("IntersectionObserver" in window)) return;
+    let scrolled = false;
+    const hiders = new Set();
+    const sync = () => bar.classList.toggle("show", scrolled && hiders.size === 0);
+    const onScroll = () => {
+      const next = window.scrollY > window.innerHeight * 0.6;
+      if (next !== scrolled) {
+        scrolled = next;
+        sync();
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => (entry.isIntersecting ? hiders.add(entry.target) : hiders.delete(entry.target)));
+      sync();
+    });
+    document.querySelectorAll("[data-hide-dlbar]").forEach((el) => io.observe(el));
+  })();
+</script>
+
+<style>
+  .dlbar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 45;
+    padding: 8px var(--gutter) calc(8px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(247, 251, 253, 0) 0%, rgba(247, 251, 253, 0.92) 35%);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition:
+      transform 0.25s ease,
+      visibility 0s linear 0.25s;
+  }
+
+  .dlbar:global(.show) {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.25s ease;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 56px;
+    border-radius: 999px;
+    background: var(--dream);
+    box-shadow: var(--shadow-strong);
+    color: #fff;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: #fff;
+  }
+
+  img {
+    width: auto;
+    height: 15px;
+    opacity: 0.85;
+  }
+
+  span::before {
+    content: "·";
+    margin-right: 12px;
+    opacity: 0.6;
+  }
+
+  @media (min-width: 900px) {
+    .dlbar {
+      display: none;
+    }
+  }
+</style>

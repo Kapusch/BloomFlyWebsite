@@ -1,0 +1,92 @@
+---
+// Closing call to download the app, in the night palette of the home page.
+import { Image } from "astro:assets";
+import StoreBadges from "./StoreBadges.astro";
+import type { Locale } from "../data/site";
+import nightBird from "../assets/mascots/celebration-night.webp";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  sub?: string;
+}
+
+const { locale, title, sub } = Astro.props;
+---
+
+<section class="app-cta on-dark" aria-labelledby="app-cta-title" data-hide-dlbar>
+  <div class="wrap">
+    <Image class="bird" src={nightBird} alt="" width={140} densities={[1, 2]} />
+    <div>
+      <h2 id="app-cta-title">{title}</h2>
+      {sub && <p>{sub}</p>}
+      <StoreBadges locale={locale} mode="badges" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .app-cta {
+    position: relative;
+    overflow: hidden;
+    padding: 48px 0;
+    background: linear-gradient(160deg, var(--night-2) 0%, var(--night-3) 55%, var(--night-4) 100%);
+    color: #fff;
+  }
+
+  .wrap {
+    display: grid;
+    gap: 20px;
+    justify-items: center;
+    width: min(920px, 100% - 2 * var(--gutter));
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  @media (min-width: 760px) {
+    .app-cta {
+      padding: 72px 0;
+    }
+
+    .wrap {
+      grid-template-columns: auto 1fr;
+      gap: 40px;
+      align-items: center;
+      justify-items: start;
+      text-align: left;
+    }
+  }
+
+  .app-cta :global(.bird) {
+    width: 96px;
+    height: auto;
+    filter: drop-shadow(0 14px 24px rgba(20, 24, 90, 0.35));
+  }
+
+  @media (min-width: 760px) {
+    .app-cta :global(.bird) {
+      width: 140px;
+    }
+  }
+
+  h2 {
+    color: #fff;
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  }
+
+  p {
+    margin: 10px 0 0;
+    color: #fff;
+  }
+
+  .app-cta :global(.store-cta) {
+    justify-content: center;
+    margin-top: 22px;
+  }
+
+  @media (min-width: 760px) {
+    .app-cta :global(.store-cta) {
+      justify-content: flex-start;
+    }
+  }
+</style>

@@ -1,5 +1,5 @@
 ---
-import StoreBadges from "../../../components/StoreBadges.astro";
+import AppCta from "../../../components/AppCta.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { pageMeta, site } from "../../../data/site";
 import { withBase } from "../../../utils/paths";
@@ -14,7 +14,7 @@ const recaptchaSiteKey = import.meta.env.PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY?.t
   <section class="section contact-hero">
     <div class="container contact-layout">
       <div>
-        <h1>Contact the <span>ßloom & Fly</span> team</h1>
+        <h1>Contact the <span>Bloom & Fly</span> team</h1>
         <p class="lead">You can leave us a message through the form below, or write to us directly by email.</p>
         <a class="button" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
       </div>
@@ -84,12 +84,7 @@ const recaptchaSiteKey = import.meta.env.PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY?.t
     </div>
   </section>
 
-  <section class="section section--soft final-cta">
-    <div class="narrow">
-      <h2>Want to try the app?</h2>
-      <StoreBadges locale={locale} compact mode="badges" />
-    </div>
-  </section>
+  <AppCta locale={locale} title="Want to try the app?" />
 </BaseLayout>
 
 <script>
@@ -111,9 +106,13 @@ const recaptchaSiteKey = import.meta.env.PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY?.t
     padding-block: 1rem;
   }
 
+  .contact-layout > div {
+    min-width: 0;
+  }
+
   .contact-layout h1 {
     max-width: 100%;
-    font-size: clamp(3.5rem, 6.2vw, 5.4rem);
+    font-size: clamp(2.4rem, 10vw, 5.4rem);
   }
 
   .contact-layout h1 span {
@@ -298,9 +297,6 @@ const recaptchaSiteKey = import.meta.env.PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY?.t
     margin-bottom: 0;
   }
 
-  .final-cta {
-    text-align: center;
-  }
 
   @media (max-width: 820px) {
     .contact-layout,

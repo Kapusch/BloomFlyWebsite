@@ -1,0 +1,339 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../PageHero.astro";
+import AppCta from "../AppCta.astro";
+import Device from "../Device.astro";
+import ScreenshotStrip from "../ScreenshotStrip.astro";
+import { discoverCopy, type DiscoverMascot } from "../../data/discover";
+import { pageMeta, type Locale } from "../../data/site";
+
+import premiumBird from "../../assets/mascots/premium-promo.webp";
+import mBreaths from "../../assets/mascots/breaths.webp";
+import mAcupressures from "../../assets/mascots/acupressures.webp";
+import mMantras from "../../assets/mascots/mantras.webp";
+import mMudras from "../../assets/mascots/mudras.webp";
+import mJournal from "../../assets/mascots/journal.webp";
+import mChakras from "../../assets/mascots/chakras.webp";
+import mSounds from "../../assets/mascots/sounds.webp";
+import mRituals from "../../assets/mascots/rituals.webp";
+import mJourneys from "../../assets/mascots/journeys.webp";
+import frFavorites from "../../assets/screens/fr-favorites.webp";
+import enFavorites from "../../assets/screens/en-favorites.webp";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = discoverCopy[locale];
+const meta = pageMeta[locale].discover;
+const mascots: Record<DiscoverMascot, ImageMetadata> = {
+  breaths: mBreaths,
+  acupressures: mAcupressures,
+  mantras: mMantras,
+  mudras: mMudras,
+  journal: mJournal,
+  chakras: mChakras,
+  sounds: mSounds,
+  rituals: mRituals,
+  journeys: mJourneys,
+};
+const personalScreen = locale === "fr" ? frFavorites : enFavorites;
+---
+
+<BaseLayout locale={locale} title={meta.title} description={meta.description} path={meta.path} alternatePath={meta.alternate}>
+  <PageHero eyebrow={c.hero.eyebrow} title={c.hero.title}>
+    {c.hero.lines.map((line) => <p>{line}</p>)}
+    <Image slot="aside" class="hero-bird" src={premiumBird} alt="" width={440} densities={[1, 2]} loading="eager" />
+  </PageHero>
+
+  <section class="sec reveal" aria-labelledby="practices-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{c.practices.eyebrow}</p>
+        <h2 id="practices-title">{c.practices.title}</h2>
+        <p class="lede">{c.practices.lede}</p>
+      </div>
+      <ul class="rows">
+        {
+          c.practices.items.map((it) => (
+            <li class="row">
+              <span class="pic" style={`--c1:${it.tint[0]};--c2:${it.tint[1]}`}>
+                <Image src={mascots[it.mascot]} alt="" width={120} densities={[1, 2]} />
+              </span>
+              <div>
+                <h3>{it.title}</h3>
+                <p>{it.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec guided reveal" aria-labelledby="guided-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{c.guided.eyebrow}</p>
+        <h2 id="guided-title">{c.guided.title}</h2>
+        <p class="lede">{c.guided.lede}</p>
+      </div>
+      <ul class="duo-cards">
+        {
+          c.guided.items.map((it) => (
+            <li class="g-card">
+              {it.premium && <span class="tag">{c.guided.premium}</span>}
+              <span class="pic" style={`--c1:${it.tint[0]};--c2:${it.tint[1]}`}>
+                <Image src={mascots[it.mascot]} alt="" width={120} densities={[1, 2]} />
+              </span>
+              <h3>{it.title}</h3>
+              <p>{it.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec personal reveal" aria-labelledby="personal-title">
+    <div class="wrap personal-grid">
+      <div>
+        <p class="eyebrow">{c.personal.eyebrow}</p>
+        <h2 id="personal-title">{c.personal.title}</h2>
+        <p class="lede">{c.personal.text}</p>
+      </div>
+      <Device class="personal-phone" src={personalScreen} alt={c.personal.screenAlt} width={280} sizes="(min-width: 900px) 280px, 220px" />
+    </div>
+  </section>
+
+  <section class="sec preview reveal" aria-labelledby="preview-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{c.preview.eyebrow}</p>
+        <h2 id="preview-title">{c.preview.title}</h2>
+        <p class="lede">{c.preview.lede}</p>
+      </div>
+      <ScreenshotStrip locale={locale} screens={c.preview.screens} label={c.preview.title} />
+    </div>
+  </section>
+
+  <AppCta locale={locale} title={c.cta.title} />
+</BaseLayout>
+
+<style>
+  .wrap {
+    width: min(var(--wrap), 100% - 2 * var(--gutter));
+    margin-inline: auto;
+  }
+
+  .sec {
+    padding: 48px 0;
+  }
+
+  @media (min-width: 900px) {
+    .sec {
+      padding: 88px 0;
+    }
+  }
+
+  .head {
+    max-width: 720px;
+  }
+
+  .lede {
+    margin: 14px 0 0;
+    color: var(--dream-soft);
+  }
+
+  :global(.hero-bird) {
+    filter: drop-shadow(0 24px 34px rgba(51, 56, 142, 0.18));
+  }
+
+  .pic {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    border-radius: 26px;
+    background: linear-gradient(160deg, var(--c1), var(--c2));
+  }
+
+  .pic :global(img) {
+    width: 68px;
+    height: auto;
+  }
+
+  @media (min-width: 760px) {
+    .pic {
+      width: 128px;
+      height: 128px;
+      border-radius: 32px;
+    }
+
+    .pic :global(img) {
+      width: 90px;
+    }
+  }
+
+  /* Practices: one row each */
+  .rows {
+    display: grid;
+    gap: 14px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 900px) {
+    .rows {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .row:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .row {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 16px;
+    border: 1px solid #fff;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 760px) {
+    .row {
+      gap: 24px;
+      padding: 22px;
+    }
+  }
+
+  @media (max-width: 559px) {
+    .row {
+      flex-direction: column;
+    }
+
+    .row .pic {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+    }
+
+    .row .pic :global(img) {
+      width: 52px;
+    }
+  }
+
+  .row h3,
+  .g-card h3 {
+    margin-top: 4px;
+    font-size: 1.1875rem;
+  }
+
+  .row p,
+  .g-card p {
+    margin: 8px 0 0;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  /* Guided sessions */
+  .guided {
+    background: linear-gradient(180deg, var(--soft) 0%, #fdeef2 100%);
+  }
+
+  .duo-cards {
+    display: grid;
+    gap: 16px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 760px) {
+    .duo-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+  }
+
+  .g-card {
+    position: relative;
+    padding: 22px;
+    border: 1px solid #fff;
+    border-radius: var(--radius-lg);
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 900px) {
+    .g-card {
+      padding: 32px;
+    }
+  }
+
+  .g-card h3 {
+    margin-top: 18px;
+  }
+
+  .tag {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(51, 56, 142, 0.55);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+
+  /* Personalisation */
+  .personal {
+    overflow: hidden;
+    background: var(--soft);
+  }
+
+  .personal-grid {
+    display: grid;
+    gap: 36px;
+    align-items: center;
+    justify-items: center;
+  }
+
+  .personal-grid > div {
+    justify-self: stretch;
+  }
+
+  .personal :global(.personal-phone) {
+    --w: 220px;
+    transform: rotate(3deg);
+  }
+
+  @media (min-width: 900px) {
+    .personal-grid {
+      grid-template-columns: 1fr auto;
+      gap: 80px;
+    }
+
+    .personal :global(.personal-phone) {
+      --w: 280px;
+      margin-right: 40px;
+    }
+  }
+
+  /* Preview */
+  .preview {
+    background: linear-gradient(180deg, var(--cotton) 0%, var(--cotton-2) 100%);
+  }
+</style>

@@ -50,9 +50,14 @@ export type Locale = "fr" | "en";
 
 export const labels = {
   fr: {
-    langName: "Français",
     switchLabel: "English",
-    switchHref: "/en/",
+    switchLabelLong: "English version",
+    homeLabel: "Bloom & Fly, accueil",
+    mainNav: "Navigation principale",
+    mobileNav: "Menu mobile",
+    languageGroup: "Langue",
+    openMenu: "Ouvrir le menu",
+    closeMenu: "Fermer le menu",
     nav: {
       home: "Accueil",
       discover: "Découvrir",
@@ -61,17 +66,22 @@ export const labels = {
     },
     cta: {
       primary: "Essayer gratuitement",
-      secondary: "Découvrir les pratiques",
+      download: "Télécharger",
+      downloadApp: "Télécharger l’app",
       stores: "Télécharger sur les stores",
     },
     footerLegal: "Informations légales",
     follow: "Suivre Bloom & Fly",
-    contact: "Nous contacter",
   },
   en: {
-    langName: "English",
     switchLabel: "Français",
-    switchHref: "/",
+    switchLabelLong: "Version française",
+    homeLabel: "Bloom & Fly, home",
+    mainNav: "Main navigation",
+    mobileNav: "Mobile menu",
+    languageGroup: "Language",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
     nav: {
       home: "Home",
       discover: "Discover",
@@ -80,98 +90,28 @@ export const labels = {
     },
     cta: {
       primary: "Try for free",
-      secondary: "Explore practices",
+      download: "Download",
+      downloadApp: "Get the app",
       stores: "Download from the stores",
     },
     footerLegal: "Legal",
     follow: "Follow Bloom & Fly",
-    contact: "Contact us",
   },
-} as const;
-
-export const homeContent = {
-  fr: {
-    title: "ßloom & Fly",
-    eyebrow: "Application de bien-être",
-    subtitle: "Sens-toi mieux jour après jour",
-    body: "L’application qui t’aide à prendre soin de ton esprit, de tes émotions et de ton équilibre.",
-    outcomesTitle: "Choisis ce dont tu as besoin maintenant",
-    outcomesIntro:
-      "Un moment de calme, un regain d’énergie ou un peu plus de confiance : explore les pratiques qui répondent à ton besoin du moment.",
-    outcomes: [
-      ["Trouve le calme", "Apaise tes pensées qui tournent en boucle", "/assets/outcomes/need-calm.png"],
-      ["Retrouve de l’énergie", "Retrouve ton élan et profite pleinement de ta journée", "/assets/outcomes/need-energy.png"],
-      ["Cultive ta confiance", "Avance chaque jour avec plus d’assurance", "/assets/outcomes/need-confidence.png"],
-    ],
-    practicesTitle: "Des pratiques guidées, pensées pour le quotidien",
-    practicesIntro:
-      "Respirations, mantras, mudras, rituels express et voyages guidés : découvre les pratiques qui te font du bien, à ton rythme.",
-    screenshotsTitle: "Prendre soin de toi, en toute simplicité",
-    screenshotsIntro:
-      "Une application claire et intuitive pour retrouver facilement ce qui te fait du bien.",
-    storyTitle: "Une application née d’un besoin concret",
-    story:
-      "Bloom & Fly est née du parcours de Pauline et Jean-Emmanuel, avec l'envie de rendre les pratiques de bien-être plus accessibles et plus faciles à intégrer au quotidien.",
-    finalTitle: "Et si tu commençais aujourd'hui ?",
-  },
-  en: {
-    title: "ßloom & Fly",
-    eyebrow: "Wellbeing app",
-    subtitle: "Feel better day after day",
-    body: "The app that helps you take care of your mind, your emotions, and your well-being.",
-    outcomesTitle: "Choose what you need right now",
-    outcomesIntro:
-      "A moment of calm, a boost of energy, or a little more confidence: explore practices that match what you need right now.",
-    outcomes: [
-      ["Find calm", "Soothe racing thoughts and find a sense of peace", "/assets/outcomes/need-calm.png"],
-      ["Restore your energy", "Feel more energized and enjoy each day more fully", "/assets/outcomes/need-energy.png"],
-      ["Build your confidence", "Move forward each day with greater self-confidence", "/assets/outcomes/need-confidence.png"],
-    ],
-    practicesTitle: "Guided practices made for everyday life",
-    practicesIntro:
-      "Breathing exercises, mantras, mudras, quick rituals, and guided journeys: discover the practices that help you feel good, at your own pace.",
-    screenshotsTitle: "Taking care of yourself, made simple",
-    screenshotsIntro:
-      "A clear and intuitive app to easily return to the practices that make you feel good.",
-    storyTitle: "An app born from a real need",
-    story:
-      "Bloom & Fly was born from Pauline and Jean-Emmanuel's journey, with the goal of making wellness practices more accessible and easier to integrate into everyday life.",
-    finalTitle: "What if you started today?",
-  },
-} as const;
-
-export const practices = {
-  fr: [
-    ["Respirations guidées", "Des respirations guidées pour ralentir et retrouver le calme.", "/assets/icons/practice-type-breaths.png"],
-    ["Mantras et affirmations", "Des mots bienveillants pour cultiver la confiance, retrouver de l’énergie et apaiser l’esprit.", "/assets/icons/practice-type-mantras.png"],
-    ["Mudras", "Des gestes des mains pour te recentrer et retrouver le calme.", "/assets/icons/practice-type-mudras.png"],
-    ["Rituels express", "Des formats courts pour traverser un pic de stress, préparer le sommeil ou retrouver de l’énergie.", "/assets/icons/practice-type-rituals.png"],
-    ["Voyages guidés", "Un mélange de pratiques guidées pour prendre davantage de temps pour toi.", "/assets/icons/practice-type-journeys.png"],
-    ["Sons et ambiances", "Des ambiances sonores pour respirer, te détendre, te concentrer ou t’endormir.", "/assets/icons/practice-type-music.png"],
-  ],
-  en: [
-    ["Guided breathing", "Guided breathing to slow down and find calm.", "/assets/icons/practice-type-breaths.png"],
-    ["Mantras and affirmations", "Kind words to build confidence, restore your energy, and calm your mind.", "/assets/icons/practice-type-mantras.png"],
-    ["Mudras", "Hand gestures to help you refocus and find calm.", "/assets/icons/practice-type-mudras.png"],
-    ["Express rituals", "Short guided rituals to get through stressful moments, prepare for sleep, or restore your energy.", "/assets/icons/practice-type-rituals.png"],
-    ["Guided journeys", "A blend of guided practices to take more time for yourself.", "/assets/icons/practice-type-journeys.png"],
-    ["Sounds and ambiences", "Soundscapes to breathe, relax, focus, or fall asleep.", "/assets/icons/practice-type-music.png"],
-  ],
 } as const;
 
 export const pageMeta = {
   fr: {
     home: {
-      title: "Bloom & Fly - Application de bien-être",
+      title: "Bloom & Fly · Un moment pour toi, quand tu en as besoin",
       description:
-        "Respirations guidées, mantras, mudras, rituels express et voyages guidés pour retrouver calme et équilibre au quotidien.",
+        "Respirations guidées, acupression, mantras, mudras, journal, rituels express et parcours : des pratiques courtes pour souffler, te recentrer ou vider ta tête. Sur iPhone et Android.",
       path: routes.fr.home,
       alternate: routes.en.home,
     },
     discover: {
       title: "Découvrir les pratiques Bloom & Fly",
       description:
-        "Explore les respirations, mantras, mudras, rituels, voyages guidés et sons disponibles dans l’application Bloom & Fly.",
+        "Explore les respirations, l’acupression, les mantras, les mudras, le journal, les rituels express, les parcours et les ambiances sonores de l’application Bloom & Fly.",
       path: routes.fr.discover,
       alternate: routes.en.discover,
     },
@@ -197,16 +137,16 @@ export const pageMeta = {
   },
   en: {
     home: {
-      title: "Bloom & Fly - Wellbeing App",
+      title: "Bloom & Fly · A moment for you, whenever you need it",
       description:
-        "Guided breathing, mantras, mudras, express rituals, inner journeys, and calming sounds to help you feel balanced every day.",
+        "Guided breathing, acupressure, mantras, mudras, journaling, express rituals and programs: short practices to breathe, refocus or clear your mind. On iPhone and Android.",
       path: routes.en.home,
       alternate: routes.fr.home,
     },
     discover: {
       title: "Discover Bloom & Fly Practices",
       description:
-        "Explore breathing, mantras, mudras, rituals, guided journeys, and calming sounds in the Bloom & Fly app.",
+        "Explore breathing, acupressure, mantras, mudras, journaling, express rituals, programs and soundscapes in the Bloom & Fly app.",
       path: routes.en.discover,
       alternate: routes.fr.discover,
     },

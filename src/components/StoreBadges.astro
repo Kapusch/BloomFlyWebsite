@@ -33,7 +33,7 @@ const googleAlt = locale === "fr" ? "Disponible sur Google Play" : "Get it on Go
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.85rem 1rem;
+    gap: 12px 16px;
   }
 
   .smart-link {
@@ -44,22 +44,27 @@ const googleAlt = locale === "fr" ? "Disponible sur Google Play" : "Get it on Go
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.65rem;
+    gap: 12px;
   }
 
   .store-badges a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 3.25rem;
-    text-decoration: none;
+    display: block;
+    border-radius: 10px;
+    line-height: 0;
+    transition: transform 0.2s var(--ease);
+  }
+
+  .store-badges a:hover {
+    transform: translateY(-2px);
   }
 
   .store-badges img {
     width: auto;
-    max-width: 10rem;
-    height: 3.05rem;
-    object-fit: contain;
+    height: 48px;
+  }
+
+  .store-badges a + a img {
+    border-radius: 9px;
   }
 
   .store-cta--compact {
@@ -67,35 +72,18 @@ const googleAlt = locale === "fr" ? "Disponible sur Google Play" : "Get it on Go
   }
 
   @media (max-width: 560px) {
-    .store-cta,
-    .store-badges {
+    .store-cta:not(.store-cta--badges-only) {
       align-items: stretch;
       width: 100%;
     }
 
-    .smart-link {
+    .store-cta:not(.store-cta--badges-only) .smart-link {
       display: inline-flex;
-    }
-
-    .store-badges {
-      display: none;
-    }
-
-    .store-cta .button {
       width: 100%;
     }
 
-    .store-cta--badges-only {
-      align-items: center;
-    }
-
-    .store-cta--badges-only .smart-link {
+    .store-cta:not(.store-cta--badges-only) .store-badges {
       display: none;
-    }
-
-    .store-cta--badges-only .store-badges {
-      display: flex;
-      justify-content: center;
     }
   }
 </style>
